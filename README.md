@@ -8,7 +8,7 @@
 [![node](https://img.shields.io/node/v/dsh-comfyui-studio.svg)](https://www.npmjs.com/package/dsh-comfyui-studio)
 ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
-![ComfyUI 工作室主界面](https://raw.githubusercontent.com/xingyeai23/dsh-comfyui-studio/main/docs/screenshot-main.png)
+![ComfyUI 工作室 0.4 工作台界面](https://raw.githubusercontent.com/xingyeai23/dsh-comfyui-studio/main/docs/screenshot-main.png)
 
 ## 简介
 

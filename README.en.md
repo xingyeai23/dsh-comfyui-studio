@@ -7,7 +7,7 @@ Operate ComfyUI from the DeepSeek Harness sidebar: pick a saved workflow, write 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/xingyeai23/dsh-comfyui-studio/blob/main/LICENSE)
 ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
-![ComfyUI Studio](https://raw.githubusercontent.com/xingyeai23/dsh-comfyui-studio/main/docs/screenshot-main.png)
+![ComfyUI Studio 0.4 workbench](https://raw.githubusercontent.com/xingyeai23/dsh-comfyui-studio/main/docs/screenshot-main.png)
 
 ## Why
 
