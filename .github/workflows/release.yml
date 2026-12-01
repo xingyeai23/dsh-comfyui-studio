@@ -53,7 +53,12 @@ jobs:
           rm -f "${GITHUB_WORKSPACE}/${TARBALL}"
 
       - name: Publish with provenance
-        run: npm publish --provenance --access public
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            npm publish --provenance --access public --tag beta
+          else
+            npm publish --provenance --access public
+          fi
 
       - name: Wait until npm exposes the version
         id: npm-visible
@@ -73,6 +78,7 @@ jobs:
 
       - name: Sync the plugin index
         id: sync-index
+        if: ${{ !contains(github.ref_name, '-') }}
         continue-on-error: true
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
@@ -111,14 +117,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v${GITHUB_REF_NAME#v}"
+          PRERELEASE_ARGS=""
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then PRERELEASE_ARGS="--prerelease"; fi
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release edit "${TAG}" --notes-file /tmp/release-notes.md
+            gh release edit "${TAG}" --notes-file /tmp/release-notes.md ${PRERELEASE_ARGS}
           else
-            gh release create "${TAG}" --title "${TAG}" --notes-file /tmp/release-notes.md
+            gh release create "${TAG}" --title "${TAG}" --notes-file /tmp/release-notes.md ${PRERELEASE_ARGS}
           fi
 
       - name: Surface a deferred index repair
-        if: steps.sync-index.outcome != 'success'
+        if: ${{ !contains(github.ref_name, '-') && steps.sync-index.outcome != 'success' }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           echo "::error::npm published dsh-comfyui-studio@${VERSION} but plugin-index.json was not synced. Run the 'Repair plugin index' workflow with version ${VERSION}."

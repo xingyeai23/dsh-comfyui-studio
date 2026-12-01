@@ -72,6 +72,25 @@ gh release create "v<version>" --title "v<version>" --notes-file CHANGELOG.md
 
 本地发布会缺少 provenance；正常发布请优先用 tag + workflow。
 
+## 预发布
+
+预发布用于自己先行测试，不会推送给普通用户的插件市场：
+
+1. 把 `package.json`、`lib/comfy.js` 和 `CHANGELOG.md` 的版本改成预发布格式，例如 `0.4.4-beta.1`；
+2. 提交后打 tag 并推送，例如 `v0.4.4-beta.1`；
+3. Release workflow 会自动：
+   - 用 `npm publish --tag beta` 发布，不修改 npm 的 `latest`；
+   - **跳过 `plugin-index.json` 同步**，普通 DSH 用户不会收到更新；
+   - 创建标记为 pre-release 的 GitHub Release。
+4. 自己安装指定版本：
+   ```bash
+   dsh plugin --profile desktop add dsh-comfyui-studio@0.4.4-beta.1
+   ```
+   如果被 pnpm 的 `minimumReleaseAge` 拦截，按显式安装流程把该版本加入 `minimumReleaseAgeExclude`。
+5. 验证稳定后再把版本改成正式版（如 `0.4.4`）发 tag，走正常发布并更新索引。
+
+注意：预发布不会同步 `plugin-index.json`；不要在预发布 tag 上运行 Repair plugin index。
+
 ## 问题反馈
 
 请附上：DSH 版本、ComfyUI 版本、操作系统、`/comfyui-panel/health` 返回，以及与问题相关的控制台报错。
