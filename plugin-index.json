@@ -84,20 +84,6 @@
           }
         },
         {
-          "version": "0.4.4-beta.2",
-          "publishTimestamp": 1796110345,
-          "source": {
-            "type": "npm"
-          }
-        },
-        {
-          "version": "0.4.4-beta.1",
-          "publishTimestamp": 1796108767,
-          "source": {
-            "type": "npm"
-          }
-        },
-        {
           "version": "0.4.3",
           "publishTimestamp": 1796051029,
           "source": {

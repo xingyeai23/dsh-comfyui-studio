@@ -52,7 +52,7 @@ if (!target.dsh?.bundle) {
 }
 
 const versions = Object.entries(packument.versions ?? {})
-  .filter(([, manifest]) => Boolean(manifest?.dsh?.bundle))
+  .filter(([publishedVersion, manifest]) => Boolean(manifest?.dsh?.bundle) && !publishedVersion.includes('-'))
   .map(([publishedVersion]) => {
     const publishedAt = Date.parse(packument.time?.[publishedVersion] ?? '');
     return {
