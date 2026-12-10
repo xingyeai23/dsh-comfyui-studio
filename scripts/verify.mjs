@@ -49,7 +49,7 @@ function report(label, ok) {
 }
 
 console.log('== syntax ==');
-for (const relative of ['lib/comfy.js', 'lib/studio-upstream.js', 'lib/workflow.js', 'lib/progress.js', 'lib/host.js', 'lib/client.js', 'test/fake-comfy.mjs', 'scripts/verify.mjs']) {
+for (const relative of ['lib/comfy.js', 'lib/studio-upstream.js', 'lib/workflow.js', 'lib/progress.js', 'lib/agent.js', 'lib/host.js', 'lib/client.js', 'test/fake-comfy.mjs', 'scripts/verify.mjs']) {
   const result = spawnSync(process.execPath, ['--check', path.join(root, relative)], { stdio: 'inherit' });
   report(`node --check ${relative}`, result.status === 0);
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0-beta.1 - 2026-12-10
+
+- 新增 Agent 工具：`comfyui_list_workflows`、`comfyui_check_models`、`comfyui_generate`，可在对话中列出工作流、检查模型并直接生成图片。
+- 注册 `comfyui-studio` companion skill，指导 Agent 按工作流、模型和提示词类型调用工具。
+- Host 通过可选的 `tools` / `skills` 注入暴露能力，不增加必选依赖。
+- 预发布：不更新插件索引，普通 DSH 用户不会收到更新。
+
 ## 0.4.4 - 2026-12-01
 
 - 新增原生 ComfyUI 的同源反向代理，桌面内嵌画布在 Windows / macOS 上更可靠。
