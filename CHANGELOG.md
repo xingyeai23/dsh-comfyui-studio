@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 - 2026-12-15
+
+- 新增 Agent 工具：`comfyui_list_workflows`、`comfyui_check_models`、`comfyui_generate`，并注册 `comfyui-studio` companion skill。
+- 新增原生 ComfyUI 同源反向代理，桌面内嵌画布在 Windows / macOS 上更可靠。
+- 首次连接页重新排版，加入自动探测状态和更清晰的安装步骤。
+- 工作台、LoRA 卡片、节点编辑器与弹层的视觉、焦点状态和响应式布局优化。
+- 更新应用图标与 0.4.x 的布局、灯箱修复。
+
 ## 0.5.0-beta.3 - 2026-12-15
 
 - 细化工作台视觉与交互：顶部半透明栏、状态胶囊、按钮、卡片和分隔条悬停反馈。
